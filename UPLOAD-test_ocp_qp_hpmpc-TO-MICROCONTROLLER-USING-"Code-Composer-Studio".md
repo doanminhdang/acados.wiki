@@ -3,19 +3,19 @@
 A. UPLOAD PROGRAM TO MICROCONTROLLER USING Code Composer Studio
 
 1. Create a new project in CCS
-- right-click Project Explore -> New -> New CCS Project
-- Set target to the relevant TI device, in this guide, TM4C129ENCPDT is used
-- Enter project name
-- "Finish"
+- right-click Project Explore -> New -> New CCS Project.
+- Set target to the relevant TI device, in this guide, TM4C129ENCPDT is used.
+- Enter project name.
+- "Finish".
 
 2. Copy files and code:
-- Copy ".c" files and "include" folder from "~acados\experimental\dang\esp32\test_ocp_qp_hpmpc" to the new CCS project folder
+- Copy ".c" files and "include" folder from "~acados\experimental\dang\esp32\test_ocp_qp_hpmpc" to the new CCS project folder.
 (DO NOT copy main.c).
 - Copy code from "test_ocp_qp_hpmpc.c" to "main.c" in the CSS project folder.
-- Delete "test_ocp_qp_hpmpc.c"
+- Delete "test_ocp_qp_hpmpc.c".
 
 3. Include necessary library paths:
-- right-click Project Explore -> Properties -> Build -> ARM Compiler -> Include Options -> Add dir to #include search path -> Add
+- right-click Project Explore -> Properties -> Build -> ARM Compiler -> Include Options -> Add dir to #include search path -> Add.
 Then paste path to "include" folder to the box.
 
 4. Edit code:
@@ -25,10 +25,11 @@ a) main.c:
 - Replace line 510 by: float tv0, tv1;
 - Replace line 535, 536 by: double time = 0;
 - Replace line 589, 590 by: double time_part_cond = 0;
-- Command line 511, 518, 565, 572 which call function "gettimeofday"
+- Command line 511, 518, 565, 572 which call function "gettimeofday".
 
 b) print.c:
-- Replace all "int_t" by "int"
+- Replace all "int_t" by "int".
+- Then replace all the "int" variable definition within "for" loops by a definition outside the loops at the begin of relative function.
 
 c) timing.h:
 - Comment line 26: #include <sys/stat.h>
