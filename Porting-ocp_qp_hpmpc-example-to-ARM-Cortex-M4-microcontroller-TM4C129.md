@@ -1,11 +1,13 @@
 # Hardware for testing:
 http://www.ti.com/tool/ek-tm4c1294xl
+
 Tiva C Series TM4C1294 Connected LaunchPad Evaluation Kit (the kit we used is indeed Rev. A of this board)
 
 # Code:
 [https://github.com/doanminhdang/acados/tree/ti_tm4c129/experimental/dang/tm4c129/ocp_qp_hpmpc, at commit ffac9de](https://github.com/doanminhdang/acados/tree/ffac9de6cf957ebe51c517ddf8c252d0108c0d53/experimental/dang/tm4c129/ocp_qp_hpmpc)
 
-# Results: the second test in the code (partial condensing) could not finish due to large memory requirement, the first test (full sparse HPMPC) finished successfully, with output:
+# Results: 
+The second test in the code (partial condensing) could not finish due to large memory requirement, the first test (full sparse HPMPC) finished successfully, with output:
 
 > HPMPC -- Library for High-Performance implementation of solvers for MPC.
 >  Copyright (C) 2014-2015 by Technical University of Denmark. All rights reserved.
