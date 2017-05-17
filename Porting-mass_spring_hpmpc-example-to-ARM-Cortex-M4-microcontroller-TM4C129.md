@@ -119,7 +119,7 @@ Detailed steps that have been done for this example:
   + General: 
 	   Choose Connection = Stellaris In-Circuit Debug Interface, tick "Manage the project's target-configuration automatically
 	   Compiler version: TI v16.9.1.LTS
-  + ARM Compiler / Optimization: Optimization level 2 -- Global Optimizations. Speed vs size trade-off: seems not affect much on the speed (let it default = 2)
+  + ARM Compiler / Optimization: Optimization level 2 -- Global Optimizations. Speed vs size trade-off: seems not affect much on the speed (leave it default = 2)
   + ARM Compiler / Include Options:
 	   "${PROJECT_ROOT}"
 	   "${PROJECT_ROOT}/include"
@@ -133,7 +133,7 @@ Detailed steps that have been done for this example:
   + ARM Linker / File Search Path:
 	   Include library files: 
 		 libc.a
-		 /home/dang/ti/TivaWare_C_Series-2.1.3.156/driverlib/ccs/Debug/driverlib.lib
+		 path_to_folder/TivaWare_C_Series-2.1.3.156/driverlib/ccs/Debug/driverlib.lib
   
 * Change the CCS generated file tm4c129encpdt_startup_ccs.c (or startup_ccs.c):
   + Add: extern void SysTickIntHandler(void);
@@ -176,6 +176,6 @@ Detailed steps that have been done for this example:
   
   + In file d_aux_extern_depend_lib.c: avoid running the posix_memalign() function, as it is not supported in ARM Cortex M4 non-eabi
   
-  + In file include/timingh: instead of libraries <sys/stat.h> and <sys/time.h>, use: #include "linux_time.h"
+  + In file include/timing.h: instead of libraries <sys/stat.h> and <sys/time.h>, use: #include "linux_time.h"
 
-* Compile the Debug build, and run the Debug.
+* Compile the Debug build, and run the Debug on the dev board.
