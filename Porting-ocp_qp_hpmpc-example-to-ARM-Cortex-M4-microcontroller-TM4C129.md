@@ -113,7 +113,7 @@ The main modifications include:
 
 Detailed steps that have been done for this example:
 
-* Add clock-arch.h, linux_time.h, linux_time.c (can use either SysTick or Timer0 for measuring time)
+* Add clock-arch.h, linux_time.h, linux_time.c (using SysTick and interrupt for measuring time, can switch to Timer0 instead of SysTick)
 
 * In Project Build_settings:
   + General: 
@@ -124,7 +124,7 @@ Detailed steps that have been done for this example:
 	   "${PROJECT_ROOT}"
 	   "${PROJECT_ROOT}/include"
 	   "${CG_TOOL_ROOT}/include"
-		"/home/dang/ti/TivaWare_C_Series-2.1.3.156"
+		path_to_folder/TivaWare_C_Series-2.1.3.156
   + ARM Compiler / ULP Advisor: None
   + ARM Compiler / Advanced Options / Language Options: Choose C Dialect = C99
   + ARM Linker / Basic Options:
@@ -174,8 +174,8 @@ Detailed steps that have been done for this example:
 	printf("Start SysTick counter\n");
 	SysTickEnable();
   
-  + In d_aux_extern_depend_lib.c: avoid running the posix_memalign() function, as it is not supported in ARM Cortex M4 non-eabi
+  + In file d_aux_extern_depend_lib.c: avoid running the posix_memalign() function, as it is not supported in ARM Cortex M4 non-eabi
   
-  + In include/timing: instead of libraries <sys/stat.h> and <sys/time.h>, use: #include "linux_time.h"
+  + In file include/timingh: instead of libraries <sys/stat.h> and <sys/time.h>, use: #include "linux_time.h"
 
 * Compile the Debug build, and run the Debug.
