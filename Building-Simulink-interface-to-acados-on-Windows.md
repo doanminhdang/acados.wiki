@@ -43,3 +43,10 @@ Some errors:
 `legacy_code('compile', def_math_acados_lib);`
 
 Now get errors.
+
+> libacados.a(math.c.obj) : error LNK2019: unresolved external symbol d_eye referenced in function
+> padeapprox
+> libblasfeo.a(d_aux_ext_dep_lib.c.obj) : error LNK2019: unresolved external symbol printf referenced in
+> function d_print_mat
+> libblasfeo.a(d_aux_ext_dep_lib.c.obj) : error LNK2019: unresolved external symbol fprintf referenced in
+> function d_print_to_file_mat
